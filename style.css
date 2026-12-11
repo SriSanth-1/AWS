@@ -1,0 +1,80 @@
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #202322;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #202322;
+  --muted: #888f8e;
+  --green: #287b62;
+  --line: #ecefeb;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(ellipse at 50% 4%, #edf5f1 0, #f5f7fb 47rem); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.app-shell { width: min(100% - 40px, 740px); margin: 0 auto; padding: 32px 0 24px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); text-decoration: none; font: 800 18px Manrope, sans-serif; letter-spacing: -0.8px; }
+.brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px; background: #dff0e9; color: var(--green); font-size: 20px; }
+.brand-light { color: #8a918f; font-weight: 500; }
+.local-note { display: flex; gap: 8px; align-items: center; color: #8a918f; font-size: 12px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #55a784; box-shadow: 0 0 0 3px #e1f1e9; }
+.welcome { padding: 76px 0 35px; }
+.eyebrow { margin: 0 0 17px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 1.8px; }
+h1 { margin: 0; font: 800 clamp(42px, 8vw, 66px)/1.09 Manrope, sans-serif; letter-spacing: -3.8px; }
+h1 span { color: var(--green); }
+.subtitle { margin: 16px 0 0; color: #818986; font-size: 15px; }
+.task-panel { overflow: hidden; border: 1px solid #edf0ee; border-radius: 18px; background: #fff; box-shadow: 0 15px 45px #25352e0b; }
+.task-form { display: flex; align-items: center; gap: 13px; margin: 20px; padding: 8px 8px 8px 15px; border: 1px solid #e9eeeb; border-radius: 12px; background: #fbfcfb; transition: border-color .18s, box-shadow .18s; }
+.task-form:focus-within { border-color: #9ac9b5; box-shadow: 0 0 0 3px #287b6210; }
+.input-plus { color: #5c9a7d; font-size: 25px; line-height: 1; }
+.task-form input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; }
+.task-form input::placeholder { color: #a5aca9; }
+.add-button { flex-shrink: 0; border: 0; border-radius: 8px; padding: 11px 15px; background: var(--green); color: white; font-size: 12px; font-weight: 700; transition: background .18s, transform .18s; }
+.add-button:hover { background: #206b54; transform: translateY(-1px); }
+.add-button span { margin-left: 6px; font-size: 14px; }
+.list-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-top: 1px solid #f1f3f1; }
+.list-heading { display: flex; gap: 10px; align-items: center; }
+.list-heading h2 { margin: 0; font: 700 14px Manrope, sans-serif; }
+.task-count { min-width: 21px; padding: 3px 6px; border-radius: 7px; background: #f1f5f2; color: #717a76; text-align: center; font-size: 11px; font-weight: 700; }
+.filters { display: flex; gap: 4px; padding: 3px; border-radius: 9px; background: #f5f7f5; }
+.filter-button { border: 0; border-radius: 7px; padding: 7px 10px; background: transparent; color: #8a918f; font-size: 11px; font-weight: 600; }
+.filter-button.active { background: #fff; color: var(--green); box-shadow: 0 1px 4px #27352e12; }
+.task-list { margin: 0; padding: 0 22px; list-style: none; }
+.task-item { display: flex; gap: 12px; align-items: center; min-height: 57px; border-top: 1px solid #f1f3f1; animation: slide-in .2s ease-out; }
+@keyframes slide-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.check-button { display: grid; width: 19px; height: 19px; flex: 0 0 19px; place-items: center; border: 1.5px solid #d8dfdb; border-radius: 6px; background: #fff; color: transparent; font-size: 12px; transition: all .18s; }
+.check-button:hover { border-color: #65a588; }
+.task-item.completed .check-button { border-color: var(--green); background: var(--green); color: #fff; }
+.task-text { flex: 1; overflow-wrap: anywhere; color: #424946; font-size: 13px; line-height: 1.5; }
+.task-item.completed .task-text { color: #a4aba7; text-decoration: line-through; text-decoration-color: #bdc5c0; }
+.delete-button { display: grid; width: 30px; height: 30px; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #aab1ae; font-size: 18px; opacity: 0; transition: all .15s; }
+.task-item:hover .delete-button, .delete-button:focus-visible { opacity: 1; }
+.delete-button:hover { background: #fff0ee; color: #c26457; }
+.empty-state { padding: 39px 20px 43px; text-align: center; }
+.empty-icon { display: grid; width: 40px; height: 40px; margin: 0 auto 13px; place-items: center; border-radius: 13px; background: #edf6f1; color: #5b9a7d; font-size: 19px; }
+.empty-title { margin: 0; color: #49524e; font: 700 14px Manrope, sans-serif; }
+.empty-copy { margin: 7px 0 0; color: #9aa19e; font-size: 12px; }
+.list-footer { display: flex; min-height: 46px; align-items: center; justify-content: space-between; padding: 0 22px; border-top: 1px solid #f1f3f1; color: #9aa19e; font-size: 11px; }
+.clear-button { padding: 5px 0; border: 0; background: transparent; color: #75837b; font-size: 11px; }
+.clear-button:hover { color: #be665b; }
+.page-footer { padding-top: 28px; color: #a4aaa7; text-align: center; font-size: 11px; }
+.page-footer span { color: #72a98d; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+@media (max-width: 540px) {
+  .app-shell { width: min(100% - 28px, 740px); padding-top: 22px; }
+  .welcome { padding: 60px 0 27px; }
+  h1 { letter-spacing: -2.6px; }
+  .subtitle { max-width: 330px; font-size: 14px; line-height: 1.6; }
+  .task-form { gap: 8px; margin: 13px; padding-left: 11px; }
+  .task-form input { font-size: 12px; }
+  .add-button { padding: 10px 11px; font-size: 11px; }
+  .list-toolbar { padding: 14px; }
+  .task-list { padding: 0 14px; }
+  .list-footer { padding: 0 14px; }
+  .filter-button { padding: 7px 8px; }
+  .delete-button { opacity: 1; }
+}
